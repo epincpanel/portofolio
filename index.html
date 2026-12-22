@@ -1,0 +1,1067 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi — Calon Mahasiswa & Pembelajar Teknologi</title>
+    <!-- Font Modern: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        lightBg: '#F8FAFC',
+                        lightCard: '#FFFFFF',
+                        lightBorder: '#E2E8F0',
+                        lightText: '#0F172A',
+                        lightSub: '#475569',
+                        lightAccent: '#2563EB',
+                        lightAccentHover: '#1D4ED8',
+                        darkBg: '#0B1120',
+                        darkCard: '#111827',
+                        darkBorder: '#1E293B',
+                        darkText: '#F1F5F9',
+                        darkSub: '#94A3B8',
+                        darkAccent: '#60A5FA',
+                    },
+                    maxWidth: {
+                        'container': '1040px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar halus */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gaya Cetak / PDF yang Rapi untuk Lampiran Beasiswa */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 11pt;
+            }
+            .no-print, nav, #editor-drawer, #drawer-backdrop, #project-modal, #toast-container {
+                display: none !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .card-surface {
+                border: 1px solid #CBD5E1 !important;
+                box-shadow: none !important;
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+            }
+            a { text-decoration: none !important; color: #0F172A !important; }
+            main { padding-top: 0 !important; }
+        }
+    </style>
+</head>
+<body class="bg-lightBg text-lightText dark:bg-darkBg dark:text-darkText font-sans antialiased transition-colors duration-200 selection:bg-blue-100 dark:selection:bg-blue-900/40">
+
+    <!-- Navbar Sticky Minimalis -->
+    <header class="no-print sticky top-0 z-40 w-full backdrop-blur-md bg-lightBg/85 dark:bg-darkBg/85 border-b border-lightBorder dark:border-darkBorder transition-colors duration-200">
+        <div class="max-w-container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Identitas / Monogram -->
+            <a href="#beranda" class="flex items-center gap-2.5 group focus:outline-none">
+                <span id="nav-monogram" class="w-9 h-9 rounded-xl bg-lightAccent dark:bg-darkAccent text-white dark:text-darkBg font-bold text-sm flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+                    IN
+                </span>
+                <span id="nav-name" class="font-semibold text-sm sm:text-base tracking-tight text-lightText dark:text-darkText hidden sm:inline">
+                    [Nama Lengkap]
+                </span>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-lightSub dark:text-darkSub">
+                <a href="#tentang" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">Tentang</a>
+                <a href="#proyek" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">Proyek</a>
+                <a href="#keterampilan" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">Keterampilan</a>
+                <a href="#jejak" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">Jejak Belajar</a>
+                <a href="#kontak" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors">Kontak</a>
+            </nav>
+
+            <!-- Kontrol Ringkas -->
+            <div class="flex items-center gap-2">
+                <button id="btn-theme-toggle" title="Ganti Mode Gelap/Terang" aria-label="Ganti Tema" class="p-2 rounded-lg text-lightSub dark:text-darkSub hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                    <!-- Icon Sun (muncul saat dark mode) -->
+                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <!-- Icon Moon (muncul saat light mode) -->
+                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+
+                <button id="btn-print" title="Cetak / Simpan sebagai PDF" aria-label="Cetak PDF" class="p-2 rounded-lg text-lightSub dark:text-darkSub hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors hidden sm:flex">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                </button>
+
+                <button id="btn-open-editor" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-lightText dark:bg-white text-white dark:text-darkBg text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    <span>Edit Isi</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="btn-mobile-menu" class="md:hidden p-2 rounded-lg text-lightSub dark:text-darkSub hover:bg-slate-200/70 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-3 space-y-2 text-sm font-medium">
+            <a href="#tentang" class="mobile-link block py-1.5 text-lightSub dark:text-darkSub hover:text-lightAccent dark:hover:text-darkAccent">Tentang</a>
+            <a href="#proyek" class="mobile-link block py-1.5 text-lightSub dark:text-darkSub hover:text-lightAccent dark:hover:text-darkAccent">Proyek</a>
+            <a href="#keterampilan" class="mobile-link block py-1.5 text-lightSub dark:text-darkSub hover:text-lightAccent dark:hover:text-darkAccent">Keterampilan</a>
+            <a href="#jejak" class="mobile-link block py-1.5 text-lightSub dark:text-darkSub hover:text-lightAccent dark:hover:text-darkAccent">Jejak Belajar</a>
+            <a href="#kontak" class="mobile-link block py-1.5 text-lightSub dark:text-darkSub hover:text-lightAccent dark:hover:text-darkAccent">Kontak</a>
+            <button id="btn-print-mobile" class="w-full text-left py-1.5 text-lightSub dark:text-darkSub hover:text-lightAccent dark:hover:text-darkAccent flex items-center gap-2 border-t border-lightBorder dark:border-darkBorder pt-2.5 mt-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Cetak / Simpan PDF
+            </button>
+        </div>
+    </header>
+
+    <main id="beranda" class="max-w-container mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 space-y-20 sm:space-y-24">
+
+        <!-- 2. Bagian Hero (Pembuka) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal visible">
+            <div class="lg:col-span-8 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200/70 dark:border-blue-800/60 text-lightAccent dark:text-darkAccent text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-lightAccent dark:bg-darkAccent animate-pulse"></span>
+                    <span>Terbuka untuk Pendaftaran Kuliah & Beasiswa</span>
+                </div>
+
+                <div class="space-y-2">
+                    <h1 id="hero-name" class="text-3xl sm:text-5xl font-bold tracking-tight text-lightText dark:text-darkText leading-tight">
+                        [Bagas Prayuda]
+                    </h1>
+                    <p id="hero-role" class="text-lg sm:text-xl font-medium text-lightSub dark:text-darkSub">
+                        Calon Mahasiswa Ilmu Komputer & Pembelajar Pemrograman
+                    </p>
+                </div>
+
+                <p id="hero-summary" class="text-base sm:text-lg text-lightSub dark:text-darkSub leading-relaxed max-w-2xl">
+                    Saya tertarik mengeksplorasi bagaimana logika dan kode dapat menyederhanakan masalah sehari-hari. Saat ini saya fokus memperkuat dasar pemrograman web serta Python sebagai persiapan menempuh studi di bidang teknologi.
+                </p>
+
+                <div class="no-print flex flex-wrap items-center gap-3 pt-2">
+                    <a href="#proyek" class="px-5 py-2.5 rounded-xl bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:text-darkBg text-white font-medium text-sm transition-colors shadow-sm">
+                        Lihat Proyek
+                    </a>
+                    <button id="btn-hero-edit" class="px-5 py-2.5 rounded-xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder hover:border-slate-300 dark:hover:border-slate-600 text-lightText dark:text-darkText font-medium text-sm transition-colors">
+                        Sesuaikan Konten
+                    </button>
+                    <button id="btn-copy-summary" class="px-4 py-2.5 rounded-xl text-lightSub dark:text-darkSub hover:text-lightAccent dark:hover:text-darkAccent font-medium text-sm transition-colors flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        Salin Ringkasan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkas Minimalis -->
+            <div class="lg:col-span-4">
+                <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-6 shadow-sm space-y-4">
+                    <h2 class="text-xs font-mono uppercase tracking-wider text-lightSub dark:text-darkSub">Ringkasan Akademik</h2>
+                    <div class="space-y-3.5 divide-y divide-lightBorder dark:divide-darkBorder">
+                        <div class="pt-1">
+                            <p class="text-xs text-lightSub dark:text-darkSub">Fokus Saat Ini</p>
+                            <p id="card-focus" class="text-sm font-semibold text-lightText dark:text-darkText mt-0.5">Pengembangan Web & Dasar Python</p>
+                        </div>
+                        <div class="pt-3.5">
+                            <p class="text-xs text-lightSub dark:text-darkSub">Proyek & Latihan Aktif</p>
+                            <p id="card-project-count" class="text-sm font-semibold text-lightText dark:text-darkText mt-0.5">2 Karya Terdokumentasi</p>
+                        </div>
+                        <div class="pt-3.5">
+                            <p class="text-xs text-lightSub dark:text-darkSub">Target</p>
+                            <p id="card-target" class="text-sm font-semibold text-lightText dark:text-darkText mt-0.5">Studi / Beasiswa Teknologi</p>
+                        </div>
+                        <div class="pt-3.5">
+                            <p class="text-xs text-lightSub dark:text-darkSub">Lokasi Umum</p>
+                            <p id="card-location" class="text-sm font-semibold text-lightText dark:text-darkText mt-0.5">[Kota/Provinsi, Indonesia]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Bagian Tentang & Tujuan Belajar -->
+        <section id="tentang" class="space-y-8 reveal scroll-mt-24">
+            <div class="space-y-2">
+                <span class="text-xs font-mono uppercase tracking-wider text-lightAccent dark:text-darkAccent">01 / Tentang</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-lightText dark:text-darkText">Mengapa Bidang Teknologi?</h2>
+            </div>
+
+            <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-6 sm:p-8 shadow-sm">
+                <p id="about-statement" class="text-base sm:text-lg text-lightSub dark:text-darkSub leading-relaxed">
+                    Ketertarikan saya pada pemrograman berawal dari rasa penasaran tentang bagaimana aplikasi sederhana bisa membantu mengatur waktu belajar dan menyelesaikan tugas secara lebih terstruktur. Meskipun jumlah proyek yang saya miliki masih terbatas, setiap latihan mengajarkan saya cara memecah masalah besar menjadi langkah-langkah kecil yang logis. Melalui program kuliah dan beasiswa, saya ingin membangun fondasi ilmu komputer yang kuat agar kelak dapat berkontribusi menciptakan solusi digital yang bermanfaat dan inklusif.
+                </p>
+            </div>
+
+            <!-- 3 Kartu Sorotan Akademik / Non-Akademik -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 space-y-2 print-break-inside-avoid">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-lightAccent dark:text-darkAccent flex items-center justify-center mb-3">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-sm text-lightText dark:text-darkText">Aktivitas Sekolah / Ekstrakurikuler</h3>
+                    <p id="hl-1" class="text-sm text-lightSub dark:text-darkSub leading-relaxed">[Contoh: Anggota aktif klub komputer / tim literasi digital sekolah.]</p>
+                </div>
+
+                <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 space-y-2 print-break-inside-avoid">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-lightAccent dark:text-darkAccent flex items-center justify-center mb-3">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-sm text-lightText dark:text-darkText">Kursus / Pelatihan Mandiri</h3>
+                    <p id="hl-2" class="text-sm text-lightSub dark:text-darkSub leading-relaxed">[Contoh: Menyelesaikan modul pengantar pemrograman web & logika dasar.]</p>
+                </div>
+
+                <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-5 space-y-2 print-break-inside-avoid">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-lightAccent dark:text-darkAccent flex items-center justify-center mb-3">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-sm text-lightText dark:text-darkText">Pencapaian / Lomba</h3>
+                    <p id="hl-3" class="text-sm text-lightSub dark:text-darkSub leading-relaxed">[Contoh: Peserta kompetisi logika / proyek informatika tingkat sekolah.]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bagian Proyek Pilihan -->
+        <section id="proyek" class="space-y-8 reveal scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="text-xs font-mono uppercase tracking-wider text-lightAccent dark:text-darkAccent">02 / Karya & Latihan</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-lightText dark:text-darkText">Proyek Pilihan</h2>
+                    <p class="text-sm text-lightSub dark:text-darkSub">Berfokus pada proses berpikir, pemecahan masalah, dan pelajaran dari setiap baris kode.</p>
+                </div>
+
+                <!-- Filter Tab Interaktif -->
+                <div class="no-print inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 self-start sm:self-auto" role="tablist">
+                    <button data-filter="Semua" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-white dark:bg-darkCard text-lightText dark:text-darkText shadow-sm">Semua</button>
+                    <button data-filter="Proyek Utama" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-lightSub dark:text-darkSub hover:text-lightText dark:hover:text-darkText">Proyek Utama</button>
+                    <button data-filter="Latihan Terarah" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all text-lightSub dark:text-darkSub hover:text-lightText dark:hover:text-darkText">Latihan Terarah</button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Proyek (Dirender via JS) -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- 5. Bagian Keterampilan (Jujur & Tanpa Persentase Palsu) -->
+        <section id="keterampilan" class="space-y-8 reveal scroll-mt-24">
+            <div class="space-y-2">
+                <span class="text-xs font-mono uppercase tracking-wider text-lightAccent dark:text-darkAccent">03 / Keterampilan</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-lightText dark:text-darkText">Tahap Penguasaan Teknis</h2>
+                <p class="text-sm text-lightSub dark:text-darkSub">Dikelompokkan secara jujur berdasarkan pengalaman nyata dalam proyek dan latihan mandiri.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Dasar yang Sudah Dipakai -->
+                <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-6 space-y-4 print-break-inside-avoid">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <h3 class="font-semibold text-sm text-lightText dark:text-darkText">Dasar yang Sudah Dipakai</h3>
+                    </div>
+                    <div id="skills-used" class="flex flex-wrap gap-2">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Sedang Dipelajari -->
+                <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-6 space-y-4 print-break-inside-avoid">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                        <h3 class="font-semibold text-sm text-lightText dark:text-darkText">Sedang Dipelajari</h3>
+                    </div>
+                    <div id="skills-learning" class="flex flex-wrap gap-2">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Minat untuk Dieksplorasi -->
+                <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-6 space-y-4 print-break-inside-avoid">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                        <h3 class="font-semibold text-sm text-lightText dark:text-darkText">Minat untuk Dieksplorasi</h3>
+                    </div>
+                    <div id="skills-interest" class="flex flex-wrap gap-2">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Bagian Jejak Belajar (Learning Timeline) -->
+        <section id="jejak" class="space-y-8 reveal scroll-mt-24">
+            <div class="space-y-2">
+                <span class="text-xs font-mono uppercase tracking-wider text-lightAccent dark:text-darkAccent">04 / Perkembangan</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-lightText dark:text-darkText">Jejak Belajar</h2>
+            </div>
+
+            <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-6 sm:p-8">
+                <ol class="relative border-l border-lightBorder dark:border-darkBorder ml-2 space-y-8">
+                    <li class="ml-6 print-break-inside-avoid">
+                        <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-blue-50 dark:bg-blue-950 border-2 border-lightAccent dark:border-darkAccent"></span>
+                        <span class="text-xs font-mono text-lightAccent dark:text-darkAccent font-medium">Tahap 01</span>
+                        <h3 class="text-base font-semibold text-lightText dark:text-darkText mt-0.5">Tahap Awal</h3>
+                        <p class="text-sm text-lightSub dark:text-darkSub mt-1 leading-relaxed">Mulai mengenal logika pemrograman, algoritma sederhana, dan membangun halaman web statis pertama dengan HTML & CSS.</p>
+                    </li>
+                    <li class="ml-6 print-break-inside-avoid">
+                        <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-blue-50 dark:bg-blue-950 border-2 border-lightAccent dark:border-darkAccent"></span>
+                        <span class="text-xs font-mono text-lightAccent dark:text-darkAccent font-medium">Tahap 02</span>
+                        <h3 class="text-base font-semibold text-lightText dark:text-darkText mt-0.5">Latihan Terarah</h3>
+                        <p class="text-sm text-lightSub dark:text-darkSub mt-1 leading-relaxed">Membuat program latihan pertama untuk memproses input pengguna serta terbiasa membaca dokumentasi resmi dan memperbaiki bug.</p>
+                    </li>
+                    <li class="ml-6 print-break-inside-avoid">
+                        <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-blue-50 dark:bg-blue-950 border-2 border-lightAccent dark:border-darkAccent"></span>
+                        <span class="text-xs font-mono text-lightAccent dark:text-darkAccent font-medium">Tahap 03</span>
+                        <h3 class="text-base font-semibold text-lightText dark:text-darkText mt-0.5">Proyek Mandiri</h3>
+                        <p class="text-sm text-lightSub dark:text-darkSub mt-1 leading-relaxed">Menggabungkan antarmuka yang bersih dengan logika interaktif sederhana untuk menyelesaikan kebutuhan belajar sehari-hari.</p>
+                    </li>
+                    <li class="ml-6 print-break-inside-avoid">
+                        <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-400 dark:border-slate-500"></span>
+                        <span class="text-xs font-mono text-lightSub dark:text-darkSub font-medium">Tahap 04</span>
+                        <h3 class="text-base font-semibold text-lightText dark:text-darkText mt-0.5">Target Berikutnya</h3>
+                        <p class="text-sm text-lightSub dark:text-darkSub mt-1 leading-relaxed">Memperdalam ilmu komputer secara terstruktur melalui program kuliah, beasiswa, atau mentoring agar mampu membangun proyek berskala lebih besar.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 7. Bagian Kontak Minimalis & Aman -->
+        <section id="kontak" class="space-y-8 reveal scroll-mt-24">
+            <div class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-6 sm:p-10 text-center space-y-6 shadow-sm">
+                <div class="space-y-2 max-w-xl mx-auto">
+                    <span class="text-xs font-mono uppercase tracking-wider text-lightAccent dark:text-darkAccent">05 / Kontak</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-lightText dark:text-darkText">Mari Terhubung</h2>
+                    <p class="text-sm sm:text-base text-lightSub dark:text-darkSub leading-relaxed">
+                        Terima kasih telah meluangkan waktu meninjau portofolio belajar saya. Apabila terdapat informasi tambahan yang diperlukan untuk proses seleksi kuliah, beasiswa, atau program belajar, silakan hubungi melalui email berikut.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-sm font-mono text-lightText dark:text-darkText">
+                        <span id="contact-email">nama.kamu@email-contoh.com</span>
+                    </div>
+                    <button id="btn-copy-email" class="no-print px-5 py-2.5 rounded-xl bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:text-darkBg text-white font-medium text-sm transition-colors shadow-sm flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                        Salin Email
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-lightSub dark:text-darkSub pt-4 border-t border-lightBorder dark:border-darkBorder max-w-md mx-auto">
+                    <a id="contact-github-link" href="https://github.com/username-kamu" target="_blank" rel="noopener noreferrer" class="hover:text-lightAccent dark:hover:text-darkAccent transition-colors flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                        <span id="contact-github-text">github.com/username-kamu</span>
+                    </a>
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span id="contact-location">[Kota/Provinsi, Indonesia]</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Minimalis -->
+    <footer class="no-print border-t border-lightBorder dark:border-darkBorder py-8">
+        <div class="max-w-container mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-lightSub dark:text-darkSub">
+            <p>© <span id="footer-year"></span> <span id="footer-name">[Nama Lengkap]</span>. Dibuat untuk dokumentasi belajar & pendaftaran akademik.</p>
+            <p>Disimpan secara lokal di perangkat ini.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL STUDI KASUS PROYEK -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+        <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder shadow-xl p-6 sm:p-8 space-y-6">
+            <!-- Header Modal -->
+            <div class="flex items-start justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span id="modal-category" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono bg-blue-50 dark:bg-blue-950/60 text-lightAccent dark:text-darkAccent border border-blue-200/60 dark:border-blue-800/60"></span>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-lightText dark:text-darkText"></h3>
+                </div>
+                <button id="btn-close-modal" aria-label="Tutup Modal" class="p-2 rounded-lg text-lightSub dark:text-darkSub hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="space-y-5 text-sm sm:text-base text-lightSub dark:text-darkSub leading-relaxed">
+                <div class="space-y-1.5">
+                    <h4 class="font-semibold text-lightText dark:text-darkText text-sm uppercase tracking-wider font-mono">1. Latar Belakang & Masalah</h4>
+                    <p id="modal-problem"></p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lightText dark:text-darkText text-sm uppercase tracking-wider font-mono">2. Peran & Teknologi</h4>
+                    <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <h4 class="font-semibold text-lightText dark:text-darkText text-sm uppercase tracking-wider font-mono">3. Proses & Tantangan Utama</h4>
+                    <p id="modal-challenge"></p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <h4 class="font-semibold text-lightText dark:text-darkText text-sm uppercase tracking-wider font-mono">4. Hasil & Pelajaran yang Didapat</h4>
+                    <p id="modal-learning"></p>
+                </div>
+
+                <div class="pt-4 border-t border-lightBorder dark:border-darkBorder flex flex-wrap items-center justify-between gap-3">
+                    <div id="modal-links" class="flex flex-wrap gap-3"></div>
+                    <button id="btn-close-modal-bottom" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-lightText dark:text-darkText text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER PANEL KUSTOMISASI ("EDIT ISI") -->
+    <div id="drawer-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="editor-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-lightCard dark:bg-darkCard border-l border-lightBorder dark:border-darkBorder shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Header Drawer -->
+        <div class="px-6 py-4 border-b border-lightBorder dark:border-darkBorder flex items-center justify-between">
+            <div>
+                <h2 class="font-bold text-base text-lightText dark:text-darkText">Sesuaikan Isi Portofolio</h2>
+                <p class="text-xs text-lightSub dark:text-darkSub">Perubahan tersimpan otomatis di perangkat ini.</p>
+            </div>
+            <button id="btn-close-drawer" aria-label="Tutup Editor" class="p-2 rounded-lg text-lightSub dark:text-darkSub hover:bg-slate-100 dark:hover:bg-slate-800">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Tabs Editor -->
+        <div class="px-6 pt-3 border-b border-lightBorder dark:border-darkBorder flex gap-4 text-sm font-medium">
+            <button data-tab="profil" class="editor-tab pb-2.5 border-b-2 border-lightAccent dark:border-darkAccent text-lightAccent dark:text-darkAccent">Profil</button>
+            <button data-tab="proyek" class="editor-tab pb-2.5 border-b-2 border-transparent text-lightSub dark:text-darkSub hover:text-lightText dark:hover:text-darkText">Proyek</button>
+            <button data-tab="keterampilan" class="editor-tab pb-2.5 border-b-2 border-transparent text-lightSub dark:text-darkSub hover:text-lightText dark:hover:text-darkText">Keterampilan & Tujuan</button>
+        </div>
+
+        <!-- Konten Form Editor -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-5 text-sm">
+            <!-- Tab 1: Profil -->
+            <div id="tab-profil" class="editor-pane space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Nama Tampilan</label>
+                    <input type="text" id="in-name" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="col-span-1">
+                        <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Inisial</label>
+                        <input type="text" id="in-monogram" maxlength="3" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Kota/Provinsi (Opsional)</label>
+                        <input type="text" id="in-location" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Subjudul Peran</label>
+                    <input type="text" id="in-role" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Ringkasan Hero</label>
+                    <textarea id="in-summary" rows="3" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Email Kontak Akademik</label>
+                    <input type="email" id="in-email" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Tautan GitHub</label>
+                    <input type="text" id="in-github" placeholder="github.com/username-kamu" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Paragraf "Mengapa Bidang Teknologi?"</label>
+                    <textarea id="in-about" rows="4" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent"></textarea>
+                </div>
+            </div>
+
+            <!-- Tab 2: Proyek -->
+            <div id="tab-proyek" class="editor-pane hidden space-y-4">
+                <div id="editor-projects-list" class="space-y-4">
+                    <!-- Form proyek dirender via JS -->
+                </div>
+                <button id="btn-add-project" class="w-full py-2.5 rounded-xl border-2 border-dashed border-lightBorder dark:border-darkBorder text-lightSub dark:text-darkSub hover:border-lightAccent hover:text-lightAccent dark:hover:border-darkAccent dark:hover:text-darkAccent font-medium transition-colors flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    + Tambah Proyek
+                </button>
+            </div>
+
+            <!-- Tab 3: Keterampilan & Tujuan -->
+            <div id="tab-keterampilan" class="editor-pane hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Dasar yang Sudah Dipakai (pisahkan koma)</label>
+                    <input type="text" id="in-skills-used" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Sedang Dipelajari (pisahkan koma)</label>
+                    <input type="text" id="in-skills-learning" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-lightSub dark:text-darkSub mb-1">Minat untuk Dieksplorasi (pisahkan koma)</label>
+                    <input type="text" id="in-skills-interest" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText focus:outline-none focus:ring-2 focus:ring-lightAccent">
+                </div>
+                <div class="pt-2 border-t border-lightBorder dark:border-darkBorder space-y-3">
+                    <label class="block text-xs font-semibold text-lightText dark:text-darkText">Sorotan Akademik / Non-Akademik</label>
+                    <input type="text" id="in-hl-1" placeholder="Aktivitas Sekolah" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText text-xs">
+                    <input type="text" id="in-hl-2" placeholder="Kursus / Pelatihan" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText text-xs">
+                    <input type="text" id="in-hl-3" placeholder="Pencapaian / Lomba" class="w-full px-3 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText text-xs">
+                </div>
+            </div>
+
+            <!-- Catatan Privasi di Bawah Editor -->
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+                <strong>Catatan Privasi:</strong> Demi keamanan saat memublikasikan portofolio secara daring, hindari mencantumkan alamat rumah, nomor telepon/WhatsApp pribadi, tanggal lahir, atau nomor identitas lainnya.
+            </div>
+        </div>
+
+        <!-- Footer Drawer Aksi -->
+        <div class="p-4 border-t border-lightBorder dark:border-darkBorder space-y-2.5 bg-lightCard dark:bg-darkCard">
+            <button id="btn-save-close" class="w-full py-2.5 rounded-xl bg-lightAccent hover:bg-lightAccentHover dark:bg-darkAccent dark:text-darkBg text-white font-medium text-sm transition-colors shadow-sm">
+                Simpan & Tutup
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+                <button id="btn-export-json" class="py-2 rounded-xl border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    Unduh Data (JSON)
+                </button>
+                <button id="btn-reset-data" class="py-2 rounded-xl border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 text-xs font-medium hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+                    Reset ke Contoh
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // ==========================================
+        // DATA DEFAULT & STATE APLIKASI
+        // ==========================================
+        const STORAGE_KEY = 'portofolio_pelajar_tek_v1';
+
+        const DEFAULT_DATA = {
+            name: '[Bagas Prayuda]',
+            monogram: 'IN',
+            role: 'Calon Mahasiswa Ilmu Komputer & Pembelajar Pemrograman',
+            summary: 'Saya tertarik mengeksplorasi bagaimana logika dan kode dapat menyederhanakan masalah sehari-hari. Saat ini saya fokus memperkuat dasar pemrograman web serta Python sebagai persiapan menempuh studi di bidang teknologi.',
+            location: '[Langkat/Sumatera utara, Indonesia]',
+            email: 'bagasksp991@gmail.com',
+            github: 'github.com/epincpanel',
+            about: 'Ketertarikan saya pada pemrograman berawal dari rasa penasaran tentang bagaimana aplikasi sederhana bisa membantu mengatur waktu belajar dan menyelesaikan tugas secara lebih terstruktur. Meskipun jumlah proyek yang saya miliki masih terbatas, setiap latihan mengajarkan saya cara memecah masalah besar menjadi langkah-langkah kecil yang logis. Melalui program kuliah dan beasiswa, saya ingin membangun fondasi ilmu komputer yang kuat agar kelak dapat berkontribusi menciptakan solusi digital yang bermanfaat dan inklusif.',
+            hl1: '[Contoh: Anggota aktif klub komputer / tim literasi digital sekolah.]',
+            hl2: '[Contoh: Menyelesaikan modul pengantar pemrograman web & logika dasar.]',
+            hl3: '[Contoh: Peserta kompetisi logika / proyek informatika tingkat sekolah.]',
+            skillsUsed: ['HTML5', 'CSS3', 'Dasar JavaScript', 'Dasar Python'],
+            skillsLearning: ['Desain Responsif', 'Git & GitHub', 'Algoritma & Struktur Data Dasar'],
+            skillsInterest: ['Pengembangan Aplikasi Web Penuh', 'Pengantar Kecerdasan Buatan', 'Aksesibilitas & UI/UX'],
+            projects: [
+                {
+                    id: 'proj-1',
+                    title: 'CatatBelajar — Pengelola Jadwal & Tugas Harian',
+                    category: 'Proyek Utama',
+                    tech: ['HTML', 'CSS', 'JavaScript'],
+                    summary: 'Aplikasi web sederhana untuk mencatat daftar materi belajar, menandai progres, dan memfilter prioritas tugas sekolah secara rapi.',
+                    problem: 'Daftar tugas sekolah dan materi belajar mandiri sering tercecer di catatan berbeda sehingga sulit memantau mana yang mendesak untuk dikerjakan terlebih dahulu.',
+                    challenge: 'Tantangan terbesar adalah memahami cara memanipulasi DOM JavaScript dan menyimpan data sementara menggunakan localStorage agar catatan tidak hilang saat halaman dimuat ulang. Saya mengatasinya dengan membaca dokumentasi MDN dan mencoba potongan kode kecil secara bertahap.',
+                    learning: 'Memahami alur dasar pengembangan antarmuka web interaktif, pentingnya struktur kode yang mudah dibaca, serta cara merancang tampilan yang nyaman digunakan di layar ponsel maupun laptop.',
+                    repoUrl: 'https://github.com/epincpanel/irongpayment-epinhost',
+                    demoUrl: ''
+                },
+                {
+                    id: 'proj-2',
+                    title: 'HitungTarget — Kalkulator & Logika Evaluasi Latihan',
+                    category: 'Latihan Terarah',
+                    tech: ['Python', 'Logika Dasar'],
+                    summary: 'Program latihan untuk memproses input angka nilai latihan, menampilkan ringkasan hasil, dan melatih validasi serta struktur fungsi.',
+                    problem: 'Saat mengevaluasi hasil latihan soal mingguan, saya ingin membuat alat bantu kecil di terminal yang langsung menghitung rata-rata serta memberikan saran target belajar berikutnya.',
+                    challenge: 'Awalnya program sering mengalami error ketika pengguna tidak sengaja memasukkan huruf alih-alih angka. Saya belajar menerapkan blok try/except dan memecah logika ke dalam fungsi-fungsi kecil yang lebih rapi.',
+                    learning: 'Melatih ketelitian dalam menangani input pengguna (error handling), berpikir algoritmik sebelum menulis kode, dan mendokumentasikan fungsi dengan jelas.',
+                    repoUrl: 'https://github.com/epincpanel/irongpayment-epinhost',
+                    demoUrl: ''
+                }
+            ]
+        };
+
+        let appData = loadData();
+        let activeFilter = 'Semua';
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return { ...DEFAULT_DATA, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal membaca localStorage, menggunakan data default.');
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                showToast('Gagal menyimpan ke penyimpanan lokal.', 'error');
+            }
+        }
+
+        // ==========================================
+        // RENDER UI UTAMA
+        // ==========================================
+        function renderAll() {
+            document.getElementById('nav-monogram').textContent = appData.monogram || 'IN';
+            document.getElementById('nav-name').textContent = appData.name;
+            document.getElementById('hero-name').textContent = appData.name;
+            document.getElementById('hero-role').textContent = appData.role;
+            document.getElementById('hero-summary').textContent = appData.summary;
+            document.getElementById('card-location').textContent = appData.location;
+            document.getElementById('card-project-count').textContent = `${appData.projects.length} Karya Terdokumentasi`;
+            document.getElementById('about-statement').textContent = appData.about;
+            document.getElementById('hl-1').textContent = appData.hl1;
+            document.getElementById('hl-2').textContent = appData.hl2;
+            document.getElementById('hl-3').textContent = appData.hl3;
+
+            document.getElementById('contact-email').textContent = appData.email;
+            document.getElementById('contact-location').textContent = appData.location;
+            const ghClean = appData.github.replace(/^https?:\/\//, '');
+            document.getElementById('contact-github-text').textContent = ghClean;
+            document.getElementById('contact-github-link').href = appData.github.startsWith('http') ? appData.github : `https://${appData.github}`;
+
+            document.getElementById('footer-name').textContent = appData.name;
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            renderSkills();
+            renderProjects();
+        }
+
+        function renderSkills() {
+            const createBadges = (items, colorClass) => items
+                .filter(s => s.trim() !== '')
+                .map(s => `<span class="px-3 py-1.5 rounded-lg text-xs font-mono border ${colorClass}">${escapeHtml(s.trim())}</span>`)
+                .join('');
+
+            document.getElementById('skills-used').innerHTML = createBadges(appData.skillsUsed, 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/70 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-300');
+            document.getElementById('skills-learning').innerHTML = createBadges(appData.skillsLearning, 'bg-blue-50/70 dark:bg-blue-950/30 border-blue-200/70 dark:border-blue-800/50 text-lightAccent dark:text-darkAccent');
+            document.getElementById('skills-interest').innerHTML = createBadges(appData.skillsInterest, 'bg-slate-100 dark:bg-slate-800/70 border-lightBorder dark:border-darkBorder text-lightSub dark:text-darkSub');
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            const filtered = activeFilter === 'Semua'
+                ? appData.projects
+                : appData.projects.filter(p => p.category === activeFilter);
+
+            let html = filtered.map((p, index) => `
+                <article class="card-surface rounded-2xl bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder p-6 flex flex-col justify-between gap-5 shadow-sm hover:border-slate-300 dark:hover:border-slate-600 transition-all print-break-inside-avoid">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-blue-50 dark:bg-blue-950/50 text-lightAccent dark:text-darkAccent border border-blue-200/60 dark:border-blue-800/50">
+                                ${escapeHtml(p.category)}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-lightText dark:text-darkText leading-snug">
+                            ${escapeHtml(p.title)}
+                        </h3>
+                        <p class="text-sm text-lightSub dark:text-darkSub leading-relaxed">
+                            ${escapeHtml(p.summary)}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            ${p.tech.map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-lightSub dark:text-darkSub text-xs font-mono">${escapeHtml(t)}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-lightBorder dark:border-darkBorder flex items-center justify-between">
+                        <button onclick="openProjectModal('${p.id}')" class="no-print text-sm font-medium text-lightAccent dark:text-darkAccent hover:underline flex items-center gap-1">
+                            Lihat Studi Kasus
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            // Tambahkan kartu bergaris putus-putus "Proyek Berikutnya" jika filter Semua
+            if (activeFilter === 'Semua') {
+                html += `
+                    <article class="rounded-2xl border-2 border-dashed border-lightBorder dark:border-darkBorder p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[220px] print-break-inside-avoid">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-lightSub dark:text-darkSub">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                        </div>
+                        <div class="space-y-1 max-w-xs">
+                            <h3 class="text-sm font-semibold text-lightText dark:text-darkText">Proyek Berikutnya (Sedang Direncanakan)</h3>
+                            <p class="text-xs text-lightSub dark:text-darkSub leading-relaxed">
+                                Berencana mengeksplorasi integrasi API publik sederhana atau membuat halaman dokumentasi belajar yang lebih lengkap.
+                            </p>
+                        </div>
+                        <button onclick="openEditor('proyek')" class="no-print mt-1 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-lightText dark:text-darkText hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            + Tambah Karya Baru
+                        </button>
+                    </article>
+                `;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        // ==========================================
+        // MODAL STUDI KASUS
+        // ==========================================
+        window.openProjectModal = function(id) {
+            const p = appData.projects.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('modal-category').textContent = p.category;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-problem').textContent = p.problem || '-';
+            document.getElementById('modal-challenge').textContent = p.challenge || '-';
+            document.getElementById('modal-learning').textContent = p.learning || '-';
+            document.getElementById('modal-tech').innerHTML = p.tech.map(t => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-lightText dark:text-darkText text-xs font-mono">${escapeHtml(t)}</span>`).join('');
+
+            const linksContainer = document.getElementById('modal-links');
+            let linksHtml = '';
+            if (p.repoUrl) {
+                const isExample = p.repoUrl.includes('username-kamu');
+                linksHtml += `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-lightText dark:bg-white text-white dark:text-darkBg text-xs font-medium hover:opacity-90 transition-opacity">Repositori Kode ${isExample ? '(Contoh)' : ''}</a>`;
+            }
+            if (p.demoUrl) {
+                linksHtml += `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-lightBorder dark:border-darkBorder text-lightText dark:text-darkText text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Lihat Demo</a>`;
+            }
+            linksContainer.innerHTML = linksHtml;
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // ==========================================
+        // EDITOR DRAWER ("EDIT ISI")
+        // ==========================================
+        window.openEditor = function(tabName = 'profil') {
+            populateEditorForm();
+            switchEditorTab(tabName);
+            document.getElementById('drawer-backdrop').classList.remove('hidden');
+            document.getElementById('editor-drawer').classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeEditor() {
+            document.getElementById('drawer-backdrop').classList.add('hidden');
+            document.getElementById('editor-drawer').classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        function switchEditorTab(tabName) {
+            document.querySelectorAll('.editor-tab').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('border-lightAccent', 'dark:border-darkAccent', 'text-lightAccent', 'dark:text-darkAccent');
+                    btn.classList.remove('border-transparent', 'text-lightSub', 'dark:text-darkSub');
+                } else {
+                    btn.classList.remove('border-lightAccent', 'dark:border-darkAccent', 'text-lightAccent', 'dark:text-darkAccent');
+                    btn.classList.add('border-transparent', 'text-lightSub', 'dark:text-darkSub');
+                }
+            });
+            document.querySelectorAll('.editor-pane').forEach(pane => pane.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+        }
+
+        function populateEditorForm() {
+            document.getElementById('in-name').value = appData.name;
+            document.getElementById('in-monogram').value = appData.monogram;
+            document.getElementById('in-location').value = appData.location;
+            document.getElementById('in-role').value = appData.role;
+            document.getElementById('in-summary').value = appData.summary;
+            document.getElementById('in-email').value = appData.email;
+            document.getElementById('in-github').value = appData.github;
+            document.getElementById('in-about').value = appData.about;
+            document.getElementById('in-skills-used').value = appData.skillsUsed.join(', ');
+            document.getElementById('in-skills-learning').value = appData.skillsLearning.join(', ');
+            document.getElementById('in-skills-interest').value = appData.skillsInterest.join(', ');
+            document.getElementById('in-hl-1').value = appData.hl1;
+            document.getElementById('in-hl-2').value = appData.hl2;
+            document.getElementById('in-hl-3').value = appData.hl3;
+            renderEditorProjects();
+        }
+
+        function renderEditorProjects() {
+            const container = document.getElementById('editor-projects-list');
+            container.innerHTML = appData.projects.map((p, idx) => `
+                <div class="p-4 rounded-xl bg-lightBg dark:bg-darkBg border border-lightBorder dark:border-darkBorder space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-semibold text-lightAccent dark:text-darkAccent">Proyek #${idx + 1}</span>
+                        ${appData.projects.length > 1 ? `<button onclick="deleteProject(${idx})" class="text-xs text-red-500 hover:underline">Hapus</button>` : ''}
+                    </div>
+                    <input type="text" value="${escapeHtml(p.title)}" oninput="updateProjectField(${idx}, 'title', this.value)" placeholder="Judul Proyek" class="w-full px-2.5 py-1.5 rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                        <select onchange="updateProjectField(${idx}, 'category', this.value)" class="px-2.5 py-1.5 rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs">
+                            <option value="Proyek Utama" ${p.category === 'Proyek Utama' ? 'selected' : ''}>Proyek Utama</option>
+                            <option value="Latihan Terarah" ${p.category === 'Latihan Terarah' ? 'selected' : ''}>Latihan Terarah</option>
+                        </select>
+                        <input type="text" value="${escapeHtml(p.tech.join(', '))}" oninput="updateProjectTech(${idx}, this.value)" placeholder="Teknologi (koma)" class="px-2.5 py-1.5 rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs">
+                    </div>
+                    <textarea rows="2" oninput="updateProjectField(${idx}, 'summary', this.value)" placeholder="Ringkasan singkat" class="w-full px-2.5 py-1.5 rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs">${escapeHtml(p.summary)}</textarea>
+                    <textarea rows="2" oninput="updateProjectField(${idx}, 'problem', this.value)" placeholder="Latar belakang & masalah" class="w-full px-2.5 py-1.5 rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs">${escapeHtml(p.problem)}</textarea>
+                    <textarea rows="2" oninput="updateProjectField(${idx}, 'challenge', this.value)" placeholder="Proses & tantangan utama" class="w-full px-2.5 py-1.5 rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs">${escapeHtml(p.challenge)}</textarea>
+                    <textarea rows="2" oninput="updateProjectField(${idx}, 'learning', this.value)" placeholder="Hasil & pelajaran yang didapat" class="w-full px-2.5 py-1.5 rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs">${escapeHtml(p.learning)}</textarea>
+                    <input type="text" value="${escapeHtml(p.repoUrl || '')}" oninput="updateProjectField(${idx}, 'repoUrl', this.value)" placeholder="URL Repositori Kode (opsional)" class="w-full px-2.5 py-1.5 rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder dark:border-darkBorder text-xs">
+                </div>
+            `).join('');
+        }
+
+        window.updateProjectField = function(idx, field, val) {
+            appData.projects[idx][field] = val;
+            saveData();
+            renderProjects();
+        };
+
+        window.updateProjectTech = function(idx, val) {
+            appData.projects[idx].tech = val.split(',').map(s => s.trim()).filter(Boolean);
+            saveData();
+            renderProjects();
+        };
+
+        window.deleteProject = function(idx) {
+            appData.projects.splice(idx, 1);
+            saveData();
+            renderEditorProjects();
+            renderAll();
+            showToast('Proyek dihapus.');
+        };
+
+        // ==========================================
+        // UTILITAS: TOAST, COPY, ESCAPE HTML
+        // ==========================================
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-xl bg-lightText dark:bg-white text-white dark:text-darkBg text-xs font-medium shadow-lg transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto';
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function copyText(text, successMsg) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        // ==========================================
+        // EVENT LISTENERS & INISIALISASI
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mode Gelap/Terang
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+            document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            });
+
+            // Mobile Menu
+            const mobileMenu = document.getElementById('mobile-menu');
+            document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Cetak / PDF
+            document.getElementById('btn-print').addEventListener('click', () => window.print());
+            document.getElementById('btn-print-mobile').addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                window.print();
+            });
+
+            // Tombol Buka/Tutup Editor
+            document.getElementById('btn-open-editor').addEventListener('click', () => openEditor('profil'));
+            document.getElementById('btn-hero-edit').addEventListener('click', () => openEditor('profil'));
+            document.getElementById('btn-close-drawer').addEventListener('click', closeEditor);
+            document.getElementById('drawer-backdrop').addEventListener('click', closeEditor);
+            document.getElementById('btn-save-close').addEventListener('click', () => {
+                saveData();
+                closeEditor();
+                showToast('Perubahan disimpan di perangkat ini.');
+            });
+
+            // Tabs Editor
+            document.querySelectorAll('.editor-tab').forEach(btn => {
+                btn.addEventListener('click', () => switchEditorTab(btn.dataset.tab));
+            });
+
+            // Live preview inputs
+            const bindInput = (id, key, isArray = false) => {
+                document.getElementById(id).addEventListener('input', e => {
+                    appData[key] = isArray
+                        ? e.target.value.split(',').map(s => s.trim())
+                        : e.target.value;
+                    saveData();
+                    renderAll();
+                });
+            };
+            bindInput('in-name', 'name');
+            bindInput('in-monogram', 'monogram');
+            bindInput('in-location', 'location');
+            bindInput('in-role', 'role');
+            bindInput('in-summary', 'summary');
+            bindInput('in-email', 'email');
+            bindInput('in-github', 'github');
+            bindInput('in-about', 'about');
+            bindInput('in-skills-used', 'skillsUsed', true);
+            bindInput('in-skills-learning', 'skillsLearning', true);
+            bindInput('in-skills-interest', 'skillsInterest', true);
+            bindInput('in-hl-1', 'hl1');
+            bindInput('in-hl-2', 'hl2');
+            bindInput('in-hl-3', 'hl3');
+
+            // Tambah Proyek
+            document.getElementById('btn-add-project').addEventListener('click', () => {
+                appData.projects.push({
+                    id: 'proj-' + Date.now(),
+                    title: 'Proyek Baru',
+                    category: 'Proyek Utama',
+                    tech: ['Teknologi'],
+                    summary: 'Ringkasan singkat mengenai proyek atau latihan ini.',
+                    problem: 'Jelaskan masalah atau kebutuhan yang melatarbelakangi proyek.',
+                    challenge: 'Ceritakan bagian yang awalnya menantang dan cara mengatasinya.',
+                    learning: 'Pelajaran teknis atau non-teknis yang didapatkan.',
+                    repoUrl: '',
+                    demoUrl: ''
+                });
+                saveData();
+                renderEditorProjects();
+                renderAll();
+                showToast('Proyek baru ditambahkan.');
+            });
+
+            // Reset & Export JSON
+            document.getElementById('btn-reset-data').addEventListener('click', () => {
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                saveData();
+                populateEditorForm();
+                renderAll();
+                showToast('Data dikembalikan ke contoh awal.');
+            });
+
+            document.getElementById('btn-export-json').addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'portofolio-data.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Snapshot JSON berhasil diunduh.');
+            });
+
+            // Filter Tab Proyek
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    activeFilter = tab.dataset.filter;
+                    document.querySelectorAll('.filter-tab').forEach(t => {
+                        t.classList.remove('bg-white', 'dark:bg-darkCard', 'text-lightText', 'dark:text-darkText', 'shadow-sm');
+                        t.classList.add('text-lightSub', 'dark:text-darkSub');
+                    });
+                    tab.classList.add('bg-white', 'dark:bg-darkCard', 'text-lightText', 'dark:text-darkText', 'shadow-sm');
+                    tab.classList.remove('text-lightSub', 'dark:text-darkSub');
+                    renderProjects();
+                });
+            });
+
+            // Salin Email & Ringkasan
+            document.getElementById('btn-copy-email').addEventListener('click', () => {
+                copyText(appData.email, 'Email berhasil disalin!');
+            });
+            document.getElementById('btn-copy-summary').addEventListener('click', () => {
+                copyText(`${appData.name} — ${appData.role}\n\n${appData.summary}`, 'Ringkasan profil disalin!');
+            });
+
+            // Tutup Modal
+            document.getElementById('btn-close-modal').addEventListener('click', closeProjectModal);
+            document.getElementById('btn-close-modal-bottom').addEventListener('click', closeProjectModal);
+            document.getElementById('project-modal').addEventListener('click', e => {
+                if (e.target.id === 'project-modal') closeProjectModal();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeProjectModal();
+                    closeEditor();
+                }
+            });
+
+            // Scroll Reveal Observer
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Render Awal
+            renderAll();
+        });
+    </script>
+</body>
+</html>
+```
